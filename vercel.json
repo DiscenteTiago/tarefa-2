@@ -1,0 +1,9 @@
+﻿{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "functions": {
+    "src/app/api/transcribe/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}
