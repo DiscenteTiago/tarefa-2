@@ -1,5 +1,6 @@
 import { AudioLinesIcon, ShieldCheckIcon, SparklesIcon, UsersIcon } from "lucide-react";
 import { Transcriber } from "@/components/transcriber";
+import { FORMATS_LABEL } from "@/lib/transcription";
 
 const FEATURES = [
   { icon: UsersIcon, label: "Identificação de interlocutores" },
@@ -38,7 +39,7 @@ export default function Home() {
       </header>
       <Transcriber />
       <footer className="pt-4 text-center text-xs text-muted-foreground">
-        Os áudios devem ser enviados já tratados · WAV, FLAC, MP3 ou OGG · até 4,5 MB
+        Os áudios devem ser enviados já tratados · {FORMATS_LABEL} · até 4,5 MB
       </footer>
     </main>
   );

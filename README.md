@@ -5,7 +5,7 @@ identificação de interlocutores via **Deepgram nova-3** (diarização).
 
 ## Recursos
 
-- Envio de uma ou várias faixas (WAV, FLAC, MP3, OGG), até **4,5 MB** por arquivo.
+- Envio de uma ou várias faixas (WAV, FLAC, MP3, OGG, M4A), até **4,5 MB** por arquivo.
 - Processamento **em lote** (fila sequencial) ou **simultâneo** (paralelo).
 - Botões **Enviar** e **Cancelar** (o cancelamento também aborta a chamada à Deepgram).
 - Timeline com chip de tempo de início, chip colorido por interlocutor e fala após travessão.

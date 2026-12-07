@@ -7,7 +7,10 @@
  */
 export const MAX_FILE_BYTES = 4_500_000;
 
-export const ACCEPTED_EXTENSIONS = ["wav", "flac", "mp3", "ogg"] as const;
+export const ACCEPTED_EXTENSIONS = ["wav", "flac", "mp3", "ogg", "m4a"] as const;
+
+/** Rótulo legível dos formatos aceitos, usado em mensagens e na interface. */
+export const FORMATS_LABEL = "WAV, FLAC, MP3, OGG ou M4A";
 export type AcceptedExtension = (typeof ACCEPTED_EXTENSIONS)[number];
 
 export const MIME_BY_EXTENSION: Record<AcceptedExtension, string> = {
@@ -15,10 +18,12 @@ export const MIME_BY_EXTENSION: Record<AcceptedExtension, string> = {
   flac: "audio/flac",
   mp3: "audio/mpeg",
   ogg: "audio/ogg",
+  // M4A = AAC em contêiner MP4; a Deepgram detecta o contêiner automaticamente.
+  m4a: "audio/mp4",
 };
 
 export const ACCEPT_ATTR =
-  ".wav,.flac,.mp3,.ogg,audio/wav,audio/x-wav,audio/flac,audio/x-flac,audio/mpeg,audio/ogg";
+  ".wav,.flac,.mp3,.ogg,.m4a,audio/wav,audio/x-wav,audio/flac,audio/x-flac,audio/mpeg,audio/ogg,audio/mp4,audio/x-m4a,audio/m4a";
 
 export const LANGUAGES = [
   { value: "pt-BR", label: "Português (Brasil)" },
@@ -55,7 +60,7 @@ export function isAcceptedExtension(ext: string): ext is AcceptedExtension {
 export function validateAudioFile(file: { name: string; size: number }): string | null {
   const ext = getExtension(file.name);
   if (!isAcceptedExtension(ext)) {
-    return `Formato não suportado (.${ext || "?"}). Use WAV, FLAC, MP3 ou OGG.`;
+    return `Formato não suportado (.${ext || "?"}). Use ${FORMATS_LABEL}.`;
   }
   if (file.size === 0) return "Arquivo vazio.";
   if (file.size > MAX_FILE_BYTES) {

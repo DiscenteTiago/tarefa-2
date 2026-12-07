@@ -25,6 +25,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { TranscriptTimeline } from "@/components/transcript-timeline";
 import {
   ACCEPT_ATTR,
+  ACCEPTED_EXTENSIONS,
+  FORMATS_LABEL,
   LANGUAGES,
   MIME_BY_EXTENSION,
   formatBytes,
@@ -232,7 +234,7 @@ export function Transcriber() {
             <SectionTitle
               step={1}
               title="Selecione os áudios"
-              hint="Uma faixa ou várias · WAV, FLAC, MP3 ou OGG · até 4,5 MB cada"
+              hint={`Uma faixa ou várias · ${FORMATS_LABEL} · até 4,5 MB cada`}
             />
           <div
             role="button"
@@ -269,7 +271,7 @@ export function Transcriber() {
               </p>
             </div>
             <div className="flex gap-1.5">
-              {["WAV", "FLAC", "MP3", "OGG"].map((f) => (
+              {ACCEPTED_EXTENSIONS.map((ext) => ext.toUpperCase()).map((f) => (
                 <span
                   key={f}
                   className="rounded-md bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo-700 ring-1 ring-indigo-100"

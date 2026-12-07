@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
+  FORMATS_LABEL,
   LANGUAGES,
   MAX_FILE_BYTES,
   MIME_BY_EXTENSION,
@@ -72,7 +73,7 @@ export async function POST(req: NextRequest) {
   const fileName = decodeURIComponent(req.headers.get("x-file-name") ?? "audio");
   const ext = getExtension(fileName);
   if (!isAcceptedExtension(ext)) {
-    return errorResponse("Formato não suportado. Use WAV, FLAC, MP3 ou OGG.", 415);
+    return errorResponse(`Formato não suportado. Use ${FORMATS_LABEL}.`, 415);
   }
 
   const declaredLength = Number(req.headers.get("content-length") ?? 0);
