@@ -29,4 +29,5 @@ Acesse http://localhost:3000.
 3. Faça o deploy.
 
 O áudio é enviado como corpo binário para `/api/transcribe`, respeitando o limite de
-4,5 MB do corpo de requisições das Functions da Vercel. A função tem `maxDuration = 60s`.
+4,5 MB do corpo de requisições das Functions da Vercel. A função tem `maxDuration = 60s`,
+definido no próprio `route.ts` (não é necessário `vercel.json`).
